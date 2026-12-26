@@ -78,6 +78,12 @@
     },
     "portable": {
       "artifactName": "${productName} Portable ${version}.exe"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
     }
   }
 }
