@@ -39,7 +39,7 @@ At it's core functionality, this is a file manager, and it has the ability to ed
 
 ## Usage
 
-Download the build for your platform from the [Releases](https://github.com//FSGModding/FSG_Mod_Assistant/releases) page. On Windows the installer sets up with 1-click and auto-runs when it's ready; on Linux, see [Linux Installation](#linux-installation) below for first-run setup.
+Download the build for your platform from the [Releases](https://github.com//FSGModding/FSG_Mod_Assistant/releases) page, then see [Windows Installation](#windows-installation) or [Linux Installation](#linux-installation) below for step-by-step first-run setup.
 
 ### Download options
 
@@ -51,6 +51,12 @@ Builds are available for the following:
 - __win x64 Portable__ : no need to install, but no auto updating
 - __linux x64 AppImage__ : portable, no install needed - see [Linux Installation](#linux-installation)
 
+### Windows Installation
+
+1. Download the build you want from the [Releases](https://github.com/FSGModding/FSG_Mod_Assistant/releases/latest) page - either the __Installer__ or the __Portable__ build (see [Download options](#download-options) above).
+2. __Installer:__ run the downloaded `...Setup.exe` file. It installs with a single click and launches automatically once it's done. From then on, the app checks for updates itself and installs them automatically - no manual steps needed.
+3. __Portable:__ just run the downloaded `.exe` directly - there's no install step at all. It does __not__ auto-update, so check the [Releases](https://github.com/FSGModding/FSG_Mod_Assistant/releases/latest) page yourself for newer versions.
+
 ### Install Video
 
 [![Install Video](https://img.youtube.com/vi/elzFhp2EBEs/0.jpg)](https://youtu.be/elzFhp2EBEs)
@@ -59,14 +65,15 @@ Builds are available for the following:
 
 The Linux build ships as a single `.AppImage` file - there's no installer and no package manager involved.
 
-1. Download `FSModAssistant-<version>.AppImage` from the [Releases](https://github.com/FSGModding/FSG_Mod_Assistant/releases/latest) page.
-2. Make it executable:
+1. __Download__ `FSModAssistant-<version>.AppImage` from the [Releases](https://github.com/FSGModding/FSG_Mod_Assistant/releases/latest) page.
+
+2. __Make it executable.__ Linux doesn't let a freshly-downloaded file run as a program by default - this command grants it permission to execute. Copy and run it exactly as-is (just swap in the version number from the file you downloaded):
 
    ```
    chmod +x FSModAssistant-<version>.AppImage
    ```
 
-3. Run it:
+3. __Run it.__ The leading `./` tells your shell "run the file sitting right here," rather than searching your system `PATH` for a program with that name - it's required for running a local file this way:
 
    ```
    ./FSModAssistant-<version>.AppImage
@@ -75,7 +82,7 @@ The Linux build ships as a single `.AppImage` file - there's no installer and no
 > [!NOTE]
 > AppImages mount themselves at runtime using FUSE. Most modern distros ship it already; if you see an error like `AppImages require FUSE to run`, install it for your distro below, then try running the file again.
 
-__Ubuntu 22.04+, Debian 12+ and derivatives__
+__Ubuntu 22.04+, Debian 12+ and derivatives__ - copy and run this, then try launching the AppImage again:
 
 ```
 sudo apt install libfuse2
@@ -84,13 +91,13 @@ sudo apt install libfuse2
 > [!NOTE]
 > On Ubuntu 24.04 and newer this package was renamed to `libfuse2t64` - `apt install libfuse2` still works and resolves to it automatically, so the command above is correct either way.
 
-__Fedora__
+__Fedora__ - copy and run this, then try launching the AppImage again:
 
 ```
 sudo dnf install fuse-libs
 ```
 
-__Arch Linux and derivatives (Manjaro, EndeavourOS, etc.)__
+__Arch Linux and derivatives (Manjaro, EndeavourOS, etc.)__ - copy and run this, then try launching the AppImage again:
 
 ```
 sudo pacman -S fuse2
