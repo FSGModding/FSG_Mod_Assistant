@@ -60,7 +60,12 @@ serveIPC.isModCacheDisabled = superDebugCache && !(app.isPackaged)
 process.on('uncaughtException',  (err, origin) => { funcLib.general.handleUnhandled('exception', err, origin) })
 process.on('unhandledRejection', (err, origin) => { funcLib.general.handleUnhandled('rejection', err, origin) })
 
-if ( process.platform === 'win32' && app.isPackaged && gotTheLock && !isPortable ) { funcLib.general.initUpdater() }
+// Linux AppImage auto-update added 2026-12-26: electron-updater supports it
+// natively via electron-builder's GitHub publish auto-detection (this
+// project's package.json "repository" field already covers that, no new
+// publish config needed) -- isPortable is a Windows-only env var check and
+// is simply false on Linux, so this condition stays correct there unchanged.
+if ( (process.platform === 'win32' || process.platform === 'linux') && app.isPackaged && gotTheLock && !isPortable ) { funcLib.general.initUpdater() }
 
 funcLib.wizard.initMain()
 
