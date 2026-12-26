@@ -8,7 +8,7 @@ ___This is a mod folder switcher with extra tools___
 - Check a collection against a save game to see what is used and what is not
 - Resolve version differences of mods between collections
 
-__NOTE:__ This will only run under Windows 10 or 11 - If you are still using Windows 7/8/8.1, you really should fix that, but in the meantime, you can run the last version that was supported, [v2.1.4](https://github.com/FSGModding/FSG_Mod_Assistant/releases/tag/v2.1.4)
+__NOTE:__ This runs under Windows 10/11 and Linux (via AppImage) - If you are still using Windows 7/8/8.1, you really should fix that, but in the meantime, you can run the last version that was supported, [v2.1.4](https://github.com/FSGModding/FSG_Mod_Assistant/releases/tag/v2.1.4)
 
 [Full Documentation Site](https://fsgmodding.github.io/FSG_Mod_Assistant/)
 
@@ -39,7 +39,7 @@ At it's core functionality, this is a file manager, and it has the ability to ed
 
 ## Usage
 
-Download the installer for your platform from the [Releases](https://github.com//FSGModding/FSG_Mod_Assistant/releases) page - the program will install with 1-click, and auto-run when it's ready.
+Download the build for your platform from the [Releases](https://github.com//FSGModding/FSG_Mod_Assistant/releases) page. On Windows the installer sets up with 1-click and auto-runs when it's ready; on Linux, see [Linux Installation](#linux-installation) below for first-run setup.
 
 ### Download options
 
@@ -49,10 +49,56 @@ Builds are available for the following:
 
 - __win x64 Installer__ : with auto updating
 - __win x64 Portable__ : no need to install, but no auto updating
+- __linux x64 AppImage__ : portable, no install needed - see [Linux Installation](#linux-installation)
 
 ### Install Video
 
 [![Install Video](https://img.youtube.com/vi/elzFhp2EBEs/0.jpg)](https://youtu.be/elzFhp2EBEs)
+
+### Linux Installation
+
+The Linux build ships as a single `.AppImage` file - there's no installer and no package manager involved.
+
+1. Download `FSModAssistant-<version>.AppImage` from the [Releases](https://github.com/FSGModding/FSG_Mod_Assistant/releases/latest) page.
+2. Make it executable:
+
+   ```
+   chmod +x FSModAssistant-<version>.AppImage
+   ```
+
+3. Run it:
+
+   ```
+   ./FSModAssistant-<version>.AppImage
+   ```
+
+> [!NOTE]
+> AppImages mount themselves at runtime using FUSE. Most modern distros ship it already; if you see an error like `AppImages require FUSE to run`, install it for your distro below, then try running the file again.
+
+__Ubuntu 22.04+, Debian 12+ and derivatives__
+
+```
+sudo apt install libfuse2
+```
+
+> [!NOTE]
+> On Ubuntu 24.04 and newer this package was renamed to `libfuse2t64` - `apt install libfuse2` still works and resolves to it automatically, so the command above is correct either way.
+
+__Fedora__
+
+```
+sudo dnf install fuse-libs
+```
+
+__Arch Linux and derivatives (Manjaro, EndeavourOS, etc.)__
+
+```
+sudo pacman -S fuse2
+```
+
+__Desktop integration (optional)__
+
+For a more "installed app" feel - a menu entry, icon and file association - install [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) from your distro's package manager or its [releases page](https://github.com/TheAssassin/AppImageLauncher/releases). It offers to integrate the AppImage into your system the first time you run it.
 
 ### Updating
 
