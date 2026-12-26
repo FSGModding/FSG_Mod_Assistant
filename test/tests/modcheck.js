@@ -13,7 +13,8 @@ const {testLib} = require('../test.js')
 const { modFileChecker, requiredItems, ddsDecoder } = require('../../lib/workerThreadLib.js')
 
 requiredItems.currentLocale = 'en'
-requiredItems.iconDecoder   = new ddsDecoder(path.join(__dirname, '..', '..', 'texconv.exe'), os.tmpdir())
+// No more converter-path arg -- icon decoding is pure-JS/WASM now, nothing to point at.
+requiredItems.iconDecoder   = new ddsDecoder(os.tmpdir())
 
 const basePath = path.join(__dirname, 'mods')
 

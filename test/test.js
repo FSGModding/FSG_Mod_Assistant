@@ -44,7 +44,7 @@ serveIPC.storeNote        = fakeStore
 serveIPC.storeSet         = fakeStore
 serveIPC.storeSites       = fakeStore
 serveIPC.storeCache       = { getMod : () => false, setMod : () => null, saveFile : () => null }
-serveIPC.decodePath       = path.join(__dirname, '..', 'texconv.exe')
+// No decodePath/texconv.exe wiring anymore -- BC7/DXT10 icon decode is pure-JS/WASM now.
 
 const L_LOG  = 0
 const L_NORM = 1
