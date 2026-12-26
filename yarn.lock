@@ -2775,6 +2775,7 @@ __metadata:
     html-validate: ^8.24.1
     jsdoc: ^4.0.3
     node-stream-zip: ^1.15.0
+    texture2ddecoder-wasm: 1.2.6
     unzip-stream: ^0.3.4
     wasm-vips: ^0.0.10
   languageName: unknown
@@ -5386,6 +5387,15 @@ __metadata:
   version: 0.2.0
   resolution: "text-table@npm:0.2.0"
   checksum: b6937a38c80c7f84d9c11dd75e49d5c44f71d95e810a3250bd1f1797fc7117c57698204adf676b71497acc205d769d65c16ae8fa10afad832ae1322630aef10a
+  languageName: node
+  linkType: hard
+
+"texture2ddecoder-wasm@npm:1.2.6":
+  version: 1.2.6
+  resolution: "texture2ddecoder-wasm@npm:1.2.6"
+  bin:
+    texture2ddecoder-copy-wasm: scripts/copy-wasm.js
+  checksum: 1bb0b1b990deec75adf2e9cd66c7a69f0392a17ad8923dc1796e9180cea338ea75cb330560afac3baa0f5ffb9b6cbac27e5741e9d5e67115a7810cf821308406
   languageName: node
   linkType: hard
 
